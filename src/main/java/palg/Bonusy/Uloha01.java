@@ -5,6 +5,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Uloha01
@@ -21,6 +23,23 @@ public class Uloha01
     //  (např. reklama <-> karamel)
     public static void printAnagrams(String[] words)
     {
-        System.out.println(words[111893]+" <-> "+words[36006]);
+        HashMap<String, ArrayList<String>> hashMap = new HashMap<>();
+        for(var w1 : words){
+            var h1 = Utils.sortString(w1);
+            if(hashMap.containsKey(h1)){
+                hashMap.get(h1).add(w1);
+            } else{
+                var list = new ArrayList<String>();
+                list.add(w1);
+                hashMap.put(h1,list);
+            }
+        }
+        for(var list: hashMap.values()){
+            if(list.size() == 1)
+                continue;
+            for (var p : list)
+                System.out.println(p);
+            System.out.println();
+        }
     }
 }

@@ -7,19 +7,51 @@ public class CustomHashMap
     // TODO: Přepracuj tuto třídu, aby navenek fungovala stejně,
     //  ale operace get a put byly výrazně rychlejší
 
-    private ArrayList<CustomHashMapNode> nodes = new ArrayList<>();
+    CustomHashMapNode root = null;
+
     public Person get(long key)
     {
-        for(var n:nodes)
-        {
-            if(n.getKey() == key)
-                return n.getValue();
+        CustomHashMapNode current = root;
+        if(root == null){
+            return null;
         }
-        return null;
+        while(key != current.getKey()){
+            if(key < current.getKey()){
+                if(current.getLeftChild() == null){
+                    return null;
+                }
+                current = current.getLeftChild();
+            } else {
+                if(current.getRightChild() == null){
+                    return null;
+                }
+                current = current.getRightChild();
+            }
+        }
+        return current.getValue();
     }
 
     public void put(long key, Person value)
     {
-        nodes.add(new CustomHashMapNode(key, value));
+        CustomHashMapNode current = root;
+        if(root == null){
+            root = new CustomHashMapNode(key,value);
+            return;
+        }
+        while(true){
+            if(key < current.getKey()){
+                if(current.getLeftChild() == null){
+                    current.setLeftChild(new CustomHashMapNode(key,value));
+                    return;
+                }
+                current = current.getLeftChild();
+            } else {
+                if(current.getRightChild() == null){
+                    current.setRightChild(new CustomHashMapNode(key,value));
+                    return;
+                }
+                current = current.getRightChild();
+            }
+        }
     }
 }
