@@ -20,7 +20,7 @@ public class Uloha05a
                 .of(2025, 10, 26, 2, 30)
                 .atZone(ZoneId.of("Europe/Prague"))
                 .toInstant();
-
+        // NA DOMA: najít jak vyjádřit "druhých" 2:30
         System.out.println(utcTime2);
     }
 
